@@ -80,7 +80,7 @@ export default function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100/50 hover:text-teal-600 dark:text-slate-100 dark:hover:bg-panel/10 dark:hover:text-teal-200"
+              className="btn-pill-primary rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100/50 hover:text-teal-600 dark:text-slate-100 dark:hover:bg-panel/10 dark:hover:text-teal-200"
             >
               {t(l.labelKey)}
             </a>
@@ -88,7 +88,6 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2.5 md:flex">
-          {/* Settings (currency, theme, fonts, units) */}
           <SettingsMenu />
 
           {/* Export dropdown */}
@@ -104,7 +103,7 @@ export default function Navbar() {
               {t("nav.export")}
               <ChevronDown
                 className={`h-3.5 w-3.5 text-slate-700 dark:text-slate-200 transition-transform ${exportOpen ? "rotate-180" : ""}`}
-              />
+                />
             </button>
             {exportOpen && (
               <div className="absolute right-0 mt-2 w-52 overflow-hidden rounded-xl border border-line bg-panel shadow-2xl shadow-slate-900/50 dark:shadow-slate-900/50 dark:shadow-slate-900/5 dark:shadow-black/50">
@@ -133,79 +132,79 @@ export default function Navbar() {
                   {t("nav.export.md")}
                 </button>
               </div>
-            )}
+            </div>
           </div>
 
-        {/* GitHub */}
-        <a
-          href={REPO_URL}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={t("nav.github")}
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-panel/5 text-slate-700 dark:text-slate-600 transition-all hover:border-line-strong hover:text-teal-600 dark:hover:text-teal-200"
-        >
-          <GithubIcon className="h-4.5 w-4.5" />
-        </a>
+          {/* GitHub */}
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t("nav.github")}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-panel/5 text-slate-700 dark:text-slate-600 transition-all hover:border-line-strong hover:text-teal-600 dark:hover:text-teal-200"
+          >
+            <GithubIcon className="h-4.5 w-4.5" />
+          </a>
+
+          {/* Mobile toggle */}
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-panel/5 text-slate-800 dark:text-slate-100 md:hidden"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? t("nav.menu.close") : t("nav.menu.open")}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-panel/5 text-slate-800 dark:text-slate-100 md:hidden"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? t("nav.menu.close") : t("nav.menu.open")}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-
-      {/* Mobile panel */}
-      {mobileOpen && (
-        <div className="border-t border-line bg-panel/95 px-5 py-4 backdrop-blur-xl md:hidden">
-          <nav className="flex flex-col gap-1" aria-label={t("nav.mobile")}>
-            {LINKS.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-100/50 hover:text-teal-600 dark:text-slate-100 dark:hover:bg-panel/10 dark:hover:text-teal-200"
+        {/* Mobile panel */}
+        {mobileOpen && (
+          <div className="border-t border-line bg-panel/95 px-5 py-4 backdrop-blur-xl md:hidden">
+            <nav className="flex flex-col gap-1" aria-label={t("nav.mobile")}>
+              {LINKS.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="btn-pill-primary rounded-lg px-3 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-100/50 hover:text-teal-600 dark:text-slate-100 dark:hover:bg-panel/10 dark:hover:text-teal-200"
+                >
+                  {t(l.labelKey)}
+                </a>
+              ))}
+            </nav>
+            <div className="mt-3 flex items-center justify-end gap-2">
+              <SettingsMenu />
+            </div>
+            <div className="mt-2 grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => doExport("png")}
+                aria-label={t("nav.download.png")}
+                className="flex items-center justify-center gap-2 rounded-lg border border-line bg-panel/5 px-2 py-2.5 text-sm text-slate-800 dark:text-slate-100"
               >
-                {t(l.labelKey)}
-              </a>
-            ))}
-          </nav>
-          <div className="mt-3 flex items-center justify-end gap-2">
-            <SettingsMenu />
-          </div>
-          <div className="mt-2 grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              onClick={() => doExport("png")}
-              aria-label={t("nav.download.png")}
-              className="flex items-center justify-center gap-2 rounded-lg border border-line bg-panel/5 px-2 py-2.5 text-sm text-slate-800 dark:text-slate-100"
-            >
-              <FileImage className="h-4 w-4" /> PNG
-            </button>
-            <button
-              type="button"
-              onClick={() => doExport("csv")}
-              aria-label={t("nav.download.csv")}
-              className="flex items-center justify-center gap-2 rounded-lg border border-line bg-panel/5 px-2 py-2.5 text-sm text-slate-800 dark:text-slate-100"
-            >
-              <FileText className="h-4 w-4" /> CSV
-            </button>
-            <button
-              type="button"
-              onClick={() => doExport("md")}
-              aria-label={t("nav.download.md")}
-              className="flex items-center justify-center gap-2 rounded-lg border border-line bg-panel/5 px-2 py-2.5 text-sm text-slate-800 dark:text-slate-100"
-            >
-              <FileCode2 className="h-4 w-4" /> MD
-            </button>
+                <FileImage className="h-4 w-4" /> PNG
+              </button>
+              <button
+                type="button"
+                onClick={() => doExport("csv")}
+                aria-label={t("nav.download.csv")}
+                className="flex items-center justify-center gap-2 rounded-lg border border-line bg-panel/5 px-2 py-2.5 text-sm text-slate-800 dark:text-slate-100"
+              >
+                <FileText className="h-4 w-4" /> CSV
+              </button>
+              <button
+                type="button"
+                onClick={() => doExport("md")}
+                aria-label={t("nav.download.md")}
+                className="flex items-center justify-center gap-2 rounded-lg border border-line bg-panel/5 px-2 py-2.5 text-sm text-slate-800 dark:text-slate-100"
+              >
+                <FileCode2 className="h-4 w-4" /> MD
+              </button>
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

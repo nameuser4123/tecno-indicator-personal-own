@@ -72,7 +72,6 @@ interface HeroProps {
   electricityLive?: LiveCommodityQuote | null;
   waterLive?: LiveCommodityQuote | null;
   points?: ForecastPoint[];
-  /** Forecast horizon in years; drives the x-axis extent and trajectory label. */
   horizon?: number;
 }
 
@@ -144,7 +143,7 @@ export default function Hero({
       </div>
 
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-14 sm:px-8 lg:grid-cols-[1.15fr_0.95fr] lg:gap-10 lg:pb-20 lg:pt-20">
-        {/* Copy */}
+        {/* Left: Copy */}
         <div>
           <Reveal>
             <div className="inline-flex items-center gap-2 rounded-full border border-teal-400/25 bg-teal-400/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-200">
@@ -169,8 +168,8 @@ export default function Hero({
             </p>
           </Reveal>
 
-<Reveal delay={140}>
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-500">
+          <Reveal delay={140}>
+            <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-500">
               <span className="inline-flex items-center gap-2">
                 <CalendarDays className="h-4 w-4 text-slate-600 dark:text-slate-500" />
                 <span suppressHydrationWarning>{fmtFullDate(today)}</span>
@@ -184,7 +183,7 @@ export default function Hero({
           </Reveal>
 
           <Reveal delay={180}>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-12 grid grid-cols-2 gap-3">
               <a
                 href="#forecast"
                 className="inline-flex items-center gap-2 rounded-xl bg-teal-400 px-5 py-3 text-sm font-semibold text-slate-900 shadow-[0_0_28px_rgba(45,212,191,0.35)] transition-all hover:bg-teal-300"
@@ -225,110 +224,129 @@ export default function Hero({
           </Reveal>
         </div>
 
-        {/* Dashboard preview */}
-        <Reveal delay={120} className="lg:pt-4">
-          <div className="relative float-y rounded-3xl border border-line bg-panel/80 p-5 shadow-2xl shadow-slate-900/40 dark:shadow-slate-900/40 dark:shadow-black/40 backdrop-blur sm:p-6">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-600 dark:text-slate-500">
-                  {t("hero.marketSnapshot")}
-                </p>
-                <p className="mt-1 font-display text-lg font-semibold text-slate-900 dark:text-white">
-                  {t("hero.liveFeed")}
-                </p>
+        {/* Right: Floating cards collage */}
+        <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-end">
+          <Reveal delay={120} className="lg:pt-4">
+            {/* Main dark card - "Live Market Snapshot" */}
+            <div className="relative float-y rounded-3xl border border-line bg-panel/80 p-5 shadow-2xl shadow-slate-900/40 dark:shadow-slate-900/40 dark:shadow-black/40 backdrop-blur sm:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-600 dark:text-slate-500">
+                    {t("hero.marketSnapshot")}
+                  </p>
+                  <p className="mt-1 font-display text-lg font-semibold text-slate-900 dark:text-white">
+                    {t("hero.liveFeed")}
+                  </p>
+                </div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
+                  <Radio className="h-3 w-3" />
+                  {t("forecast.live")}
+                </div>
               </div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
-                <Radio className="h-3 w-3" />
-                {t("forecast.live")}
+
+              {/* projected chart */}
+              <div className="mt-5 overflow-hidden rounded-2xl border border-line bg-base/60 p-3">
+                <svg viewBox="0 0 560 180" className="h-36 w-full" aria-hidden="true">
+                  {[36, 72, 108, 144].map((gy) => (
+                    <line
+                      key={gy}
+                      x1="0"
+                      x2="560"
+                      y1={gy}
+                      y2={gy}
+                      stroke="rgba(148,163,184,0.08)"
+                      className="dark:stroke-slate-700/20"
+                    />
+                  ))}
+                  {hasData && (
+                    <>
+                      <path
+                        d={forecastPath(forecastPoints, "oil", 560, 180, yMin, yMax)}
+                        fill="none"
+                        stroke="#f5b840"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d={forecastPath(forecastPoints, "electricity", 560, 180, yMin, yMax)}
+                        fill="none"
+                        stroke="#2dd4bf"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        opacity="0.9"
+                      />
+                      <path
+                        d={forecastPath(forecastPoints, "water", 560, 180, yMin, yMax)}
+                        fill="none"
+                        stroke="#38bdf8"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        opacity="0.85"
+                      />
+                    </>
+                  )}
+                </svg>
+                <div className="mt-1 flex items-center justify-between text-[10px] text-slate-600 dark:text-slate-500">
+                  <span suppressHydrationWarning>{START_YEAR}</span>
+                  <span>{t("hero.trajectory", { years: horizon })}</span>
+                  <span suppressHydrationWarning>{START_YEAR + horizon}</span>
+                </div>
+              </div>
+
+              {/* floating badge */}
+              <div className="absolute -bottom-3 left-6 rounded-full border border-line bg-panel px-3 py-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-500 shadow-lg">
+                {t("hero.floatBadge")}
               </div>
             </div>
+          </Reveal>
 
-            {/* projected chart */}
-            <div className="mt-5 overflow-hidden rounded-2xl border border-line bg-base/60 p-3">
-              <svg viewBox="0 0 560 180" className="h-36 w-full" aria-hidden="true">
-                {[36, 72, 108, 144].map((gy) => (
-                  <line
-                    key={gy}
-                    x1="0"
-                    x2="560"
-                    y1={gy}
-                    y2={gy}
-                    stroke="rgba(148,163,184,0.08)"
-                    className="dark:stroke-slate-700/20"
-                  />
-                ))}
-                {hasData && (
-                  <>
-                    <path
-                      d={forecastPath(forecastPoints, "oil", 560, 180, yMin, yMax)}
-                      fill="none"
-                      stroke="#f5b840"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d={forecastPath(forecastPoints, "electricity", 560, 180, yMin, yMax)}
-                      fill="none"
-                      stroke="#2dd4bf"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      opacity="0.9"
-                    />
-                    <path
-                      d={forecastPath(forecastPoints, "water", 560, 180, yMin, yMax)}
-                      fill="none"
-                      stroke="#38bdf8"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      opacity="0.85"
-                    />
-                  </>
-                )}
-              </svg>
-              <div className="mt-1 flex items-center justify-between text-[10px] text-slate-600 dark:text-slate-500">
-                <span suppressHydrationWarning>{START_YEAR}</span>
-                <span>{t("hero.trajectory", { years: horizon })}</span>
-                <span suppressHydrationWarning>{START_YEAR + horizon}</span>
-              </div>
-            </div>
-
-            {/* rows */}
-            <div className="mt-4 space-y-2.5">
-              {commodityRows.map((r) => {
-                const Icon = r.icon;
-                const liveQuote = r.id === "oil" ? oilLive : r.id === "electricity" ? electricityLive : waterLive;
-                return (
-                  <div
-                    key={r.id}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-line bg-panel/3 px-3.5 py-3"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span
-                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/5 dark:border-slate-600/5"
-                        style={{ background: `${r.color}18`, color: r.color }}
-                      >
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{r.name}</p>
-                        <p className="text-[11px] text-slate-600 dark:text-slate-500">{r.unit}</p>
-                      </div>
-                    </div>
+          {/* Mini collage cards */}
+          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+            {commodityRows.map((r) => {
+              const Icon = r.icon;
+              const liveQuote = r.id === "oil" ? oilLive : r.id === "electricity" ? electricityLive : waterLive;
+              return (
+                <div key={r.id} className="relative flex flex-col items-center gap-2 rounded-2xl border border-line bg-panel/40 p-4 shadow-sm shadow-slate-900/40">
+                  <div className="flex items-center justify-center h-12 w-12 rounded-xl border border-slate-200/5 dark:border-slate-600/5" style={{ background: `${r.color}12` }}>
+                    <Icon className="h-5 w-5" style={{ color: r.color }} />
+                  </div>
+                  <div className="text-center">
+                    <p className="text-xs font-semibold text-slate-900 dark:text-white">{r.name}</p>
                     <LivePrice value={liveQuote?.price ?? prices[r.id]} />
                   </div>
-                );
-              })}
-            </div>
-
-            {/* floating badge */}
-            <div className="absolute -bottom-3 left-6 rounded-full border border-line bg-panel px-3 py-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-500 shadow-lg">
-              {t("hero.floatBadge")}
+                </div>
+              );
+            })}
+            <div className="relative flex flex-col items-center gap-2 rounded-2xl border border-line bg-panel/40 p-4 shadow-sm shadow-slate-900/40">
+              <div className="flex items-center justify-center h-12 w-12 rounded-xl border border-slate-200/5 dark:border-slate-600/5" style={{ background: "#f5b84012" }}>
+                <ChartIcon className="h-5 w-5" style={{ color: "#f5b840" }} />
+              </div>
+              <div className="text-center">
+                <p className="text-xs font-semibold text-slate-900 dark:text-white">Forecast Horizon</p>
+                <p className="text-sm font-bold text-slate-900 dark:text-white">{horizonProp ?? 10} years</p>
+              </div>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
 
       <Ticker prices={prices} deltas={deltas} />
     </section>
+  );
+}
+
+function ChartIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      style={style}
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+    </svg>
   );
 }

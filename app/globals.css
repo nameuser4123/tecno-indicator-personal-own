@@ -85,6 +85,95 @@ body {
   background: radial-gradient(closest-side, rgba(56, 189, 248, 0.14), transparent);
 }
 
+/* ---------- design system tokens ---------- */
+/* Rounded container system */
+.card-surface {
+  @apply rounded-2xl border border-line bg-panel/60 p-5 shadow-sm sm:shadow-sm;
+}
+.card-panel {
+  @apply rounded-2xl border border-line bg-panel/60 p-5 shadow-sm sm:shadow-sm;
+}
+.float-card {
+  @apply rounded-2xl border border-line bg-panel/50 p-4 shadow-sm sm:shadow-sm;
+}
+
+/* Pill button system */
+.btn-pill-primary {
+  @apply rounded-full border border-transparent bg-gradient-to-r from-teal-400 via-amber-500 to-water-400 px-6 py-2.5 text-sm font-medium text-slate-900 dark:text-white transition-all duration-200 hover:shadow-md hover:scale-105;
+}
+.btn-pill-ghost {
+  @apply rounded-full border border-transparent bg-none px-6 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 border-2 border-teal-400/20 hover:bg-teal-400/10 hover:text-teal-600 dark:hover:text-teal-200 dark:border-teal-400/30;
+}
+.btn-pill-outline {
+  @apply rounded-full border border-teal-400/30 bg-panel/50 px-6 py-2.5 text-sm font-medium text-slate-900 dark:text-white transition-all duration-200 hover:shadow-sm hover:scale-105;
+}
+.btn-pill-text {
+  @apply rounded-full border border-transparent px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-200;
+}
+
+/* Floating card system */
+.float-card {
+  @apply rounded-2xl border border-line bg-panel/50 p-4 shadow-sm sm:shadow-sm;
+}
+
+/* Logo strip system */
+.logo-strip {
+  @apply flex justify-center gap-4 sm:justify-center sm:gap-6 sm:py-8 sm:px-8;
+}
+.logo-strip-item {
+  @apply rounded-full border border-line bg-panel/50 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 sm:px-6 sm:py-3 sm:text-sm;
+}
+
+/* Page wrapper with subtle glow */
+.app-canvas {
+  @apply min-h-screen bg-base/60;
+}
+
+/* ---------- updated hero specific classes ---------- */
+/* Hero headline gradient (amber→teal→water) */
+.hero-gradient-line {
+  @apply text-4xl font-bold leading-tight text-slate-900 dark:text-white sm:text-[3.35rem] lg:text-[4.5rem];
+  @apply bg-gradient-to-r from-amber-600 via-teal-500 to-water-600;
+  @apply bg-clip-text text-transparent;
+}
+
+/* Trust bullets styling */
+.trust-bullets {
+  @apply mt-6 flex flex-wrap gap-3 sm:gap-4 sm:space-y-3;
+}
+.trust-bullet {
+  @apply rounded-2xl border border-line bg-panel/50 px-4 py-3 text-sm font-medium text-slate-600 dark:text-slate-500;
+}
+
+/* CTA pill buttons */
+.cta-primary {
+  @apply btn-pill-primary sm:px-8 sm:py-3;
+}
+.cta-secondary {
+  @apply btn-pill-ghost sm:px-8 sm:py-3 border-teal-400/30 dark:border-teal-300;
+}
+
+/* Floating card container */
+.collage-container {
+  @apply mt-8 sm:mt-12 sm:space-y-6 sm:space-x-6 lg:space-x-0;
+}
+.collage-item {
+  @apply rounded-3xl border border-line bg-panel/40 p-5 shadow-sm sm:shadow-sm;
+}
+.collage-item.dark {
+  @apply bg-panel/30 dark:bg-panel/20;
+}
+
+/* Page promo band */
+.promo-band {
+  @apply mt-8 sm:mt-12 sm:px-8 sm:py-6 text-center text-sm text-slate-600 dark:text-slate-500;
+  @apply bg-panel/10 sm:bg-panel/5 dark:dark:bg-panel/15;
+  @apply border-t border-line sm:border-t sm:dark:border-slate-700 dark:dark:border-slate-800;
+}
+.promo-band a {
+  @apply inline-block mt-2 rounded-full border border-teal-400/30 px-5 py-2.5 text-sm font-medium text-teal-600 dark:text-teal-200 hover:bg-teal-400/10 hover:text-teal-600 dark:hover:text-teal-200 dark:hover:bg-teal-300;
+}
+
 /* ---------- scroll reveal ---------- */
 .reveal {
   opacity: 0;
